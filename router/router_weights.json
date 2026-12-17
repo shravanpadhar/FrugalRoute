@@ -1,0 +1,1 @@
+{ "version": "untrained", "note": "Replace with router_weights.json exported by notebooks/03_train_router_and_eval.ipynb. Until then the app uses a simple heuristic." }

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --border: #e7e5e4;
+  --control: #78716c;
+  --text: #1c1917;
+  --muted: #57534e;
+  --cheap: #047857;
+  --strong: #4338ca;
+  --cached: #b45309;
+  --danger: #b91c1c;
+  --mark-cheap: #047857;
+  --mark-strong: #4338ca;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0a09;
+    --surface: #1c1917;
+    --border: #292524;
+    --control: #78716c;
+    --text: #f5f5f4;
+    --muted: #a8a29e;
+    --cheap: #34d399;
+    --strong: #a5b4fc;
+    --cached: #fcd34d;
+    --danger: #fca5a5;
+    /* Darker steps for chart marks: they pass the palette checks on the dark surface. */
+    --mark-cheap: #0e9f6e;
+    --mark-strong: #6366f1;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-cheap: var(--cheap);
+  --color-strong: var(--strong);
+  --color-cached: var(--cached);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--strong);
+  outline-offset: 2px;
+}
+
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  min-width: 0;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--control);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@utility numeric {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

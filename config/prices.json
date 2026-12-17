@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-12-13",
+  "currency": "USD",
+  "per_million_tokens": {
+    "groq:openai/gpt-oss-20b": {
+      "input": 0.17,
+      "output": 0.36,
+      "source_url": "https://console.groq.com/docs/models"
+    },
+    "groq:openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71,
+      "source_url": "https://console.groq.com/docs/models"
+    },
+    "gemini:gemini-3.1-flash-lite": {
+      "input": 0.25,
+      "output": 1.5,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "gemini:gemini-3.8-flash": {
+      "input": 0.75,
+      "output": 3.75,
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "note": "rises to 1.50/7.50 on 2027-01-01"
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "input": 0.0675,
+      "output": 0.2025,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "note": "shadow price = paid google/gemma-4-26b-a4b-it, so a free fallback does not inflate savings"
+    },
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "input": 0.3,
+      "output": 1.2,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "note": "shadow price = paid nvidia/nemotron-3-ultra-550b-a55b, so a free fallback does not inflate savings"
+    }
+  }
+}
