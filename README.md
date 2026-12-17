@@ -1,5 +1,7 @@
 # FrugalRoute: a cost-aware LLM router
 
+**Live demo:** [frugalroute-alpha.vercel.app](https://frugalroute-alpha.vercel.app)
+
 Sends easy questions to a cheap model and hard ones to a strong model, with caching and fallbacks.
 
 **Target:** cut spend by at least 50% with an accuracy drop under 2 percentage points.
