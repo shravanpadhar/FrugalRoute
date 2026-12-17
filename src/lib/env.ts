@@ -1,9 +1,15 @@
 import "server-only";
 import { z } from "zod";
 
-// An empty line in .env.local means "not set".
-const optional = <T extends z.ZodType>(schema: T) =>
-  z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), schema.optional());
+// Dashboards often keep the quotes from a pasted KEY="value" line, while dotenv removes them.
+function clean(value: unknown) {
+  if (typeof value !== "string") return value;
+  const text = value.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  return text === "" ? undefined : text;
+}
+
+// An empty value means "not set".
+const optional = <T extends z.ZodType>(schema: T) => z.preprocess(clean, schema.optional());
 
 const schema = z.object({
   GROQ_API_KEY: optional(z.string().trim()),
